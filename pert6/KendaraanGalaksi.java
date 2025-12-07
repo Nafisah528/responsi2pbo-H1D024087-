@@ -1,57 +1,56 @@
 public abstract class KendaraanGalaksi {
 
-        // ==========================================================
-        // ATRIBUT/STATE (semua private)
-        // ==========================================================
+    // ==========================================================
+    // ATRIBUT/STATE (semua private)
+    // ==========================================================
+    private String namaKendaraan;
+    private int levelEnergi;
+    private int kapasitasPenumpang;
 
-        // TODO:
-        // - String namaKendaraan
-        // - int levelEnergi         (0–100)
-        // - int kapasitasPenumpang
+    // ==========================================================
+    // CONSTRUCTOR
+    // ==========================================================
 
-
-        // ==========================================================
-        // CONSTRUCTOR
-        // ==========================================================
-
-        // TODO:
-        // Constructor menerima:
-        //   - namaKendaraan
-        //   - kapasitasPenumpang
-        // levelEnergi default = 100.
-
-
-        // ==========================================================
-        // GETTER
-        // ==========================================================
-
-        // TODO: Getter namaKendaraan
-        // TODO: Getter levelEnergi
-        // TODO: Getter kapasitasPenumpang
-
-
-        // ==========================================================
-        // METHOD BIASA
-        // ==========================================================
-
-        // TODO:
-        // Method final tampilStatus()
-        // Format:
-        // "[namaKendaraan] | Energi: [levelEnergi]% | Kapasitas: [kapasitasPenumpang] awak"
-
-
-        // ==========================================================
-        // ABSTRACT METHOD (WAJIB DIIMPLEMENTASI SUBCLASS)
-        // ==========================================================
-
-        // TODO:
-        // abstract void aktifkanMesin();
-
-        // TODO:
-        // abstract void jelajah(int jarak);
-
-        // TODO:
-        // abstract void isiEnergi(int jumlah);
+    public KendaraanGalaksi(String namaKendaraan, int kapasitasPenumpang) {
+        this.namaKendaraan = namaKendaraan;
+        this.kapasitasPenumpang = kapasitasPenumpang;
+        this.levelEnergi = 100;  // default
     }
 
+    // ==========================================================
+    // GETTER
+    // ==========================================================
+    public String getNamaKendaraan() {
+        return namaKendaraan;
+    }
 
+    public int getLevelEnergi() {
+        return levelEnergi;
+    }
+
+    public int getKapasitasPenumpang() {
+        return kapasitasPenumpang;
+    }
+
+    // ==========================================================
+    // SETTER untuk levelEnergi (protected agar hanya bisa diakses subclass)
+    // ==========================================================
+    protected void setLevelEnergi(int levelEnergi) {
+        if (levelEnergi < 0) {
+            this.levelEnergi = 0;
+        } else if (levelEnergi > 100) {
+            this.levelEnergi = 100;
+        } else {
+            this.levelEnergi = levelEnergi;
+        }
+    }
+    public final void tampilStatus() {
+        System.out.println(namaKendaraan + " | Energi: " + levelEnergi + "% | Kapasitas: " + kapasitasPenumpang + " awak");
+    }
+
+    public abstract void aktifkanMesin();
+
+    public abstract void jelajah(int jarak);
+
+    public abstract void isiEnergi(int jumlah);
+}

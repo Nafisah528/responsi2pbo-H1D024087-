@@ -1,0 +1,22 @@
+[PERTANYAAN PENGAYAAN]
+
+1. Mengapa constructor di class Member wajib memanggil constructor Customer menggunakan super(...)?
+
+2. Apa tujuan memanggil super.tampilkanInfo() saat melakukan overriding method di subclass?
+
+3. Berikan contoh kondisi di mana pemanggilan super.method() sangat penting dalam pewarisan.
+
+4. Bagaimana keyword super membantu membedakan atribut yang memiliki nama sama antara parent dan child?
+
+5. Mengapa pendekatan inheritance lebih efisien dibanding menyalin ulang seluruh atribut dan method ke dalam class Member?
+
+Jawaban
+1. Constructor di dalam class Member wajib memanggil constructor milik Customer menggunakan super(...) karena atribut dasar seperti nama, nomor identitas, dan total belanja berada di dalam superclass. Java mengharuskan bahwa bagian parent dari sebuah objek harus diinisialisasi terlebih dahulu sebelum bagian subclass, sehingga penggunaan super(...) memastikan bahwa seluruh atribut bawaan Customer terisi dengan benar dan lengkap. Selain itu, cara ini membantu mencegah duplikasi kode karena subclass tidak perlu menulis ulang proses inisialisasi yang sebenarnya sudah menjadi tanggung jawab parent.
+2. Memanggil super.tampilkanInfo() dalam method override memiliki beberapa tujuan:
+   a. Code Reusability: Menggunakan kembali logika yang sudah ada di parent class
+   b. Maintainability: Perubahan pada method parent otomatis ter-reflect di subclass
+   c. Konsistensi: Memastikan bagian dasar ditampilkan dengan cara yang sama
+   d. Ekstensi bukan penggantian: Menambah fungsionalitas, bukan mengganti sepenuhnya
+3.Pemanggilan super.method() menjadi penting ketika subclass melakukan overriding namun masih membutuhkan seluruh atau sebagian logika yang telah didefinisikan pada superclass. Pada implementasi program yang diberikan, method tampilkanInfo() pada kelas Member menambahkan informasi terkait status keanggotaan dan poin, tetapi tetap memerlukan informasi dasar mengenai identitas pelanggan. Tanpa pemanggilan super.tampilkanInfo(), informasi dasar tersebut tidak akan muncul sehingga keluaran menjadi tidak lengkap dan tidak menggambarkan struktur pewarisan secara utuh.
+4. Keyword super berfungsi untuk menunjukkan bahwa atribut atau method yang dipanggil berasal dari kelas induk. Jika kelas induk dan kelas turunan memiliki nama atribut yang sama, penggunaan super.namaAtribut memastikan bahwa program mengambil nilai dari atribut milik kelas induk, sehingga tidak terjadi kebingungan atau kesalahan pengambilan data.
+5. Pendekatan inheritance lebih efisien karena memungkinkan penggunaan kembali atribut dan method yang sudah dibuat pada kelas induk tanpa perlu menyalinnya satu per satu. Cara ini menghasilkan kode yang lebih singkat, lebih mudah dikelola, dan lebih konsisten. Selain itu, apabila terjadi perubahan pada kelas induk, pembaruan tersebut otomatis berlaku pada seluruh kelas turunan, sehingga proses pemeliharaan menjadi lebih sederhana dan efisien.

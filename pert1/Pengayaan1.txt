@@ -1,9 +1,45 @@
 Pertanyaan Refleksi
 Setelah menyelesaikan kode, jawab pertanyaan berikut:
 
-Jelaskan perbedaan antara fungsi (function) dan prosedur (procedure) dalam pemrograman berorientasi objek.
-Mengapa penting menggunakan konstanta (final variables) dalam suatu kelas? Apa keuntungannya?
-Apa yang terjadi jika kita mencoba mengubah nilai suatu konstanta setelah objek dibuat? Berikan contoh.
-Bagaimana cara mendefinisikan konstanta dalam bahasa Java?
+1. Jelaskan perbedaan antara fungsi (function) dan prosedur (procedure) dalam pemrograman berorientasi objek.
+2. Mengapa penting menggunakan konstanta (final variables) dalam suatu kelas? Apa keuntungannya?
+3. Apa yang terjadi jika kita mencoba mengubah nilai suatu konstanta setelah objek dibuat? Berikan contoh.
+4. Bagaimana cara mendefinisikan konstanta dalam bahasa Java?
 
 Jawaban
+1. Perbedaan antara fungsi (function) dan prosedur (procedure)
+Fungsi (Function/Method):
+Mengembalikan nilai (menggunakan tipe data return)
+Contoh: hitungBMI() dan hitungKalori()
+Ditandai dengan memiliki tipe return selain void
+Digunakan untuk perhitungan atau operasi yang menghasilkan nilai
+
+Prosedur (Procedure/Method):
+Tidak mengembalikan nilai (tipe return void)
+Contoh: tampilKategori() dan tampilInfo()
+Digunakan untuk melakukan aksi seperti menampilkan output, mengubah state, atau melakukan operasi tanpa mengembalikan nilai
+
+2. Alasan penting menggunakan konstanta dan keuntungannya:
+   a. Mencegah perubahan nilai yang tidak sengaja
+   Nilai penting seperti standar medis harus tetap dan tidak boleh dimodifikasi.
+   b. Membuat program lebih aman dan konsisten
+   Semua bagian program menggunakan nilai yang sama.
+   c. Meningkatkan readability dan maintainability
+   Developer lain langsung tahu bahwa nilai tersebut tidak boleh diubah.
+   d. Perubahan lebih mudah dilakukan
+   Jika suatu saat nilai standar direvisi, cukup ubah di satu tempat saja.
+   e. Compiler dapat melakukan optimasi
+   Karena nilainya tidak berubah, sehingga lebih efisien
+
+3. Apa yang Terjadi Jika Mencoba Mengubah Nilai Konstanta
+Compiler akan menolak dengan error pada saat kompilasi:
+Contoh kode yang menyebabkan error:
+p.FAKTOR_AKTIVITAS = 1.5;
+cannot assign a value to final variable FAKTOR_AKTIVITAS, Artinya nilai final tidak bisa diubah setelah diberikan nilai awal.
+
+4. Cara mendefinisikan konstanta dalam bahasa Java:
+    a. Menggunakan keyword final
+    b. Menggunakan keyword static (karena milik kelas, bukan objek)
+    c. Ditulis dengan huruf besar dan snake_case
+private static final double PI = 3.14159;
+private static final double FAKTOR_AKTIVITAS = 1.2;

@@ -6,3 +6,22 @@ Setelah menyelesaikan kode, jawab pertanyaan berikut:
 3. Apa tujuan penggunaan keyword "implements" pada sebuah class?
 4. Apakah sebuah class dapat mengimplementasikan lebih dari satu interface? Jelaskan dan berikan contoh sederhana.
 5. Jika sebuah class mengimplementasikan interface, apa yang terjadi jika class tersebut tidak mengimplementasikan semua method dari interface tersebut?
+
+Jawaban:
+1. a. Interface hanya berisi deklarasi method (tanpa implementasi) sedangkan class biasa dapat berisi implementasi method.
+   b. Interface tidak dapat memiliki state (variabel instance) kecuali konstanta (public static final), sedangkan class biasa dapat memiliki variabel instance.
+   c. Sebuah class dapat mengimplementasikan banyak interface, tetapi hanya dapat mewarisi satu class induk.
+   d. Interface digunakan untuk mendefinisikan kontrak, sedangkan class digunakan untuk mendefinisikan objek dan perilakunya.2
+2. Karena interface bertujuan untuk mendefinisikan kontrak atau spesifikasi yang harus diikuti oleh class yang mengimplementasikannya. Dengan tidak adanya implementasi, setiap class yang mengimplementasikan interface wajib memberikan implementasi sendiri sesuai dengan kebutuhan class tersebut. Ini memungkinkan fleksibilitas dan polimorfisme.
+3. Keyword "implements" digunakan untuk menunjukkan bahwa class tersebut akan mengimplementasikan satu atau lebih interface. Dengan menggunakan "implements", class tersebut berjanji untuk menyediakan implementasi konkret untuk semua method yang dideklarasikan di dalam interface yang diimplementasikan.
+4.Sebuah class dapat mengimplementasikan lebih dari satu interface. Hal ini dimungkinkan karena interface hanya menentukan deklarasi perilaku tanpa membawa kompleksitas pewarisan atribut atau implementasi method. Dengan demikian, sebuah class dapat memenuhi beberapa kontrak sekaligus tanpa menimbulkan konflik pewarisan.
+Contoh sederhana
+interface A { void methodA(); }
+interface B { void methodB(); }
+
+class Contoh implements A, B {
+    public void methodA() { }
+    public void methodB() { }
+}
+
+5.Jika sebuah class mengimplementasikan interface tetapi tidak menyediakan implementasi untuk seluruh method yang dideklarasikan dalam interface, maka class tersebut akan dianggap abstrak oleh Java. Dengan demikian, class tersebut harus diberi keyword abstract, karena tidak dapat dibuat sebagai objek. Jika class tersebut tidak dideklarasikan sebagai abstract, maka kompiler akan menghasilkan error. Hal ini dilakukan agar setiap objek yang dibuat dari class yang mengimplementasikan interface benar-benar memenuhi kontrak perilaku yang telah ditentukan.

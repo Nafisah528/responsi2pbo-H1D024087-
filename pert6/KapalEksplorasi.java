@@ -1,22 +1,11 @@
 public class KapalEksplorasi extends KendaraanGalaksi {
-
-    // ==========================================================
-    // ATRIBUT KHUSUS
-    // ==========================================================
-
     private int modulScan;  // kemampuan scan planet (level 1–5)
 
-    // ==========================================================
-    // CONSTRUCTOR
-    // ==========================================================
     public KapalEksplorasi(String namaKendaraan, int kapasitasPenumpang, int modulScan) {
         super(namaKendaraan, kapasitasPenumpang);
         this.modulScan = modulScan;
     }
 
-    // ==========================================================
-    // IMPLEMENTASI ABSTRACT METHOD
-    // ==========================================================
     @Override
     public void aktifkanMesin() {
         if (getLevelEnergi() < 15) {
@@ -47,9 +36,6 @@ public class KapalEksplorasi extends KendaraanGalaksi {
         System.out.println("Mengisi energi kapal eksplorasi sebanyak " + jumlah + "%. Energi sekarang: " + getLevelEnergi() + "%");
     }
 
-    // ==========================================================
-    // METHOD KHUSUS
-    // ==========================================================
     public void scanPlanet(String namaPlanet) {
         System.out.println("Melakukan scan pada planet " + namaPlanet + " dengan modul level " + modulScan + ".");
     }

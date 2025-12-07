@@ -8,3 +8,35 @@ Setelah menyelesaikan kode, jawab pertanyaan berikut:
 5. Mengapa kita perlu menggunakan Inheritance? Apa keuntungan utamanya dibandingkan membuat dua class yang terpisah sama sekali (misal class Karyawan dan class Manajer dibuat terpisah tanpa hubungan)?
 
 Jawaban:
+1. Keyword 'extends' digunakan untuk menciptakan hubungan pewarisan (inheritance) antara class parent (superclass) dan class child (subclass). Dengan 'extends', subclass mewarisi semua atribut dan method dari superclass (kecuali yang private), sehingga memungkinkan reuse code dan pembentukan hierarki "is-a" relationship (Manajer adalah seorang Karyawan).
+
+2.a. Method Overloading (Latihan Sebelumnya)
+  Terjadi di class yang sama.
+  Nama method sama, parameter berbeda (jumlah/tipe urutan).
+  Tujuan: memberikan fleksibilitas pemanggilan method dengan input berbeda.
+  b. Method Overriding (Latihan Ini)
+  Terjadi antara superclass dan subclass.
+  Nama method, parameter, dan return type harus sama.
+  Subclass mengganti perilaku method yang diwarisi dari superclass.
+
+3.Keyword super digunakan untuk memanggil constructor milik superclass.
+Dalam kode: super(nama, gajiPokok); memanggil constructor Karyawan(String, double) untuk menginisialisasi nama dan gajiPokok sebelum menambahkan tunjangan.
+
+4. Akan terjadi error di class Manajer karena tidak bisa mengakses variabel private secara langsung
+   Solusinya:
+   a. Menggunakan method getter di parent class untuk mengakses data
+   b. Memanggil method parent menggunakan super.tampilInfo() lalu menambahkan info tambahan
+   c. Menggunakan protected access modifier (seperti yang sudah diterapkan)
+
+5. a. Menghindari duplikasi kode (code reuse)
+   Karyawan dan Manajer sama-sama punya nama & gajiPokok
+   idak perlu menulis ulang di kedua class.
+   b. Mempermudah pemeliharaan (maintainability)
+   Jika ada perubahan aturan gaji, cukup ubah di kelas Karyawan → otomatis semua subclass ikut update.
+   c. Memungkinkan Polimorfisme
+   Objek Manajer bisa diperlakukan sebagai Karyawan; misalnya dalam array daftar karyawan:
+   Karyawan[] data = { budi, siti };
+   d. Struktur program lebih rapi dan logis
+   Manajer adalah Karyawan → representasi hubungan nyata.
+   e. Memperkuat konsep OOP
+   Seperti encapsulation, polymorphism, dan overriding.
